@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <title>محاكي نافس – اختبار 11 (قصة عمر ورسول كسرى)</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --blue:#0b2d5c; --blue2:#0f3b78; --gold:#d6b25e;
+      --bg:#f4f7fc; --card:#fff; --muted:#6b7a90;
+      --ok:rgba(34,197,94,.12); --okb:rgba(34,197,94,.25);
+      --bad:rgba(220,38,38,.10); --badb:rgba(220,38,38,.22);
+      --sel:rgba(214,178,94,.18); --selb:rgba(214,178,94,.55);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;font-family:"Tajawal",Arial,sans-serif;
+      background:
+        radial-gradient(900px 500px at 80% -10%, rgba(214,178,94,.22), transparent 60%),
+        radial-gradient(800px 500px at 10% 0%, rgba(15,59,120,.18), transparent 55%),
+        var(--bg);
+      color:var(--blue);min-height:100vh;
+    }
+    header{
+      background:#fff;border-bottom:1px solid rgba(0,0,0,.08);
+      position:sticky;top:0;z-index:10
+    }
+    .topbar{height:6px;background:linear-gradient(90deg,var(--gold),var(--blue2))}
+    .nav{
+      max-width:1100px;margin:auto;padding:12px 16px;
+      display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap
+    }
+    h1{margin:0;font-size:18px;font-weight:1000}
+    .btn{
+      border:0;cursor:pointer;padding:10px 12px;border-radius:12px;font-weight:1000;
+      font-family:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:8px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btnGhost{
+      background:rgba(214,178,94,.12);
+      border:1px solid rgba(214,178,94,.45);
+      color:var(--blue)
+    }
+    .btnPrimary{
+      background:linear-gradient(135deg,var(--blue2),var(--blue));
+      color:#fff
+    }
+    .btn:disabled{opacity:.6;cursor:default}
+
+    .wrap{max-width:1100px;margin:auto;padding:16px}
+    .panel{
+      background:var(--card);border-radius:18px;
+      border:1px solid rgba(11,45,92,.10);
+      box-shadow:0 14px 30px rgba(11,45,92,.10);
+      margin-bottom:14px;overflow:hidden
+    }
+    .panelBody{padding:14px 16px}
+    .badges{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+    .badge{
+      display:inline-flex;gap:8px;align-items:center;
+      padding:8px 10px;border-radius:999px;
+      background:rgba(15,59,120,.06);
+      border:1px solid rgba(15,59,120,.12);
+      color:var(--blue);font-weight:1000;font-size:13px
+    }
+    .muted{color:var(--muted);font-weight:900;font-size:13px}
+    .progress{
+      height:10px;border-radius:999px;
+      background:rgba(11,45,92,.10);overflow:hidden
+    }
+    .bar{
+      height:100%;width:0%;
+      background:linear-gradient(90deg,var(--gold),var(--blue2))
+    }
+    .card{
+      background:var(--card);border-radius:16px;
+      border:1px solid rgba(11,45,92,.10);
+      padding:14px;margin-top:12px
+    }
+    .qTitle{
+      display:flex;justify-content:space-between;
+      gap:10px;flex-wrap:wrap
+    }
+    .opts{margin-top:10px;display:grid;gap:10px}
+    .opt{
+      display:grid;grid-template-columns:28px 1fr;
+      gap:12px;align-items:start;
+      padding:12px 14px;border:1px solid rgba(11,45,92,.15);
+      border-radius:14px;cursor:pointer;background:#fff;
+      user-select:none;-webkit-user-select:none;touch-action:manipulation;
+    }
+    .opt input{margin-top:4px;transform:scale(1.2)}
+    .opt span{
+      min-width:0;line-height:1.9;font-weight:800;color:#22324a;
+      white-space:normal;word-break:keep-all;overflow-wrap:break-word
+    }
+    .opt.selected{background:var(--sel);border-color:var(--selb)}
+    .locked{opacity:.7;pointer-events:none}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .result{
+      display:none;margin-top:12px;padding:12px;
+      border-radius:14px;background:var(--ok);border:1px solid var(--okb);
+      font-weight:1000
+    }
+    .danger{background:var(--bad)!important;border-color:var(--badb)!important}
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="topbar"></div>
+  <div class="nav">
+    <div>
+      <h1>محاكي نافس – اختبار 11 (قصة عمر ورسول كسرى)</h1>
+      <div class="muted">
+        نص تاريخي + 15 سؤالًا على الفهم، الاستنتاج، التحليل، وربط السبب بالنتيجة
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn btnGhost" href="https://aass-2008-wq.github.io/lughti-nafis/">⬅ رجوع للمنصة</a>
+      <button class="btn btnPrimary" id="startBtn">بدء الاختبار</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- لوحة المعلومات -->
+  <section class="panel">
+    <div class="panelBody">
+      <div class="badges">
+        <div class="badge">👤 الطالب: <span id="studentName">—</span></div>
+        <div class="badge">🏫 الفصل: <span id="studentClass">—</span></div>
+        <div class="badge" id="timer">⏱️ الوقت: 18:00</div>
+        <div class="badge" id="answered">✅ مجاب: 0 / 15</div>
+      </div>
+      <div class="muted" style="margin-bottom:6px">
+        اقرأ النص مرة كاملة بتركيز، ثم ارجع للأسئلة. لا تتسرع في اختيار الإجابة.
+      </div>
+      <div class="progress"><div class="bar" id="bar"></div></div>
+    </div>
+  </section>
+
+  <!-- النص القرائي -->
+  <section class="panel">
+    <div class="panelBody">
+      <strong>النص القرائي: عمر ورسول كسرى</strong>
+      <div style="margin-top:10px;line-height:2;font-weight:800;color:#22324a">
+
+        في زمن الخليفة الراشد عمر بن الخطاب رضي الله عنه، وصلت أخبار عدله إلى الآفاق،
+        حتى سمِع بها ملك الفرس «كسرى»، الذي كان يعيش في قصر عظيم تحيط به الحراسة من كل جانب.
+        تعجَّب كسرى من هذا الخليفة الذي يُذكر بالعدل والزهد، فأرسل رسولًا إلى المدينة ليتأكّد
+        بنفسه مما يسمع.
+
+        <br><br>
+        خرج الرسول في طريقه متخيّلًا أنه سيجد قصرًا ضخمًا، وحرسًا شديدًا، وجيوشًا مصطفّة
+        أمام باب الخليفة. وعندما وصل إلى المدينة، سأل أهلها: «أين قصر أمير المؤمنين؟» فتعجبوا
+        من سؤاله، وقالوا: «ليس له قصر، بل له بيتٌ متواضع، وهو يعيش بين الناس كأحدهم». ازداد
+        الرسول دهشة، وبدأ يبحث عن عمر حتى يدلّوه عليه.
+
+        <br><br>
+        قاده الناس إلى مكان قريب من المسجد النبوي، حيث وجد رسول كسرى منظرًا لم يكن يتوقّعه:
+        رأى عمر بن الخطاب رضي الله عنه نائمًا تحت ظل شجرة، على الأرض، لا حرسَ حوله، ولا أبوابًا
+        مغلقة، ولا فرشًا فاخرة. كان مرتاحًا مطمئنًّا، كأنما ينام في بيته وبين أهله. وقف الرسول
+        مذهولًا، وهو ينظر إلى ثياب عمر البسيطة، وعصاه التي يضعها بجانبه، وهدوء المكان من حوله.
+
+        <br><br>
+        عندها تذكّر الرسول ما رآه في قصر كسرى من الأبواب العالية، والحراس الكثيرين، والقلق
+        الذي يحيط بالملك خوفًا على نفسه وملكه. ثم نظر إلى عمر الذي ينام آمنًا بلا خوف، فامتلأ
+        قلبه إعجابًا، وقال في نفسه عبارة أصبحت تُروى على الألسن: «حكمتَ فعدلتَ فأمنتَ فنمت».
+
+        <br><br>
+        لم يكن إعجاب الرسول بعمر بسبب قوّة جيشه أو كثرة ماله، بل بسبب عدله بين الناس، وبساطته
+        في العيش، وقربه من الفقراء. فهم أن الحاكم العادل لا يحتاج إلى أسوار كثيرة؛ لأن قلوب
+        الناس هي حراسه الحقيقيون. وعندما عاد إلى كسرى، لم ينسَ أن يخبره أن سرّ قوة المسلمين
+        ليس في سيوفهم فقط، بل في قلوبهم التي امتلأت إيمانًا وعدلًا.
+
+        <br><br>
+        أدرك أهل المدينة من جديد أن العدل هو أساس الأمن، وأن من عدل مع رعيته أحبّوه ودعوا له،
+        وأن القوّة الحقيقية ليست في الكرسي، بل في مخافة الله، والرحمة بالناس، والحرص على حقوقهم.
+        وهكذا بقيت قصة عمر ورسول كسرى مثالًا يُضرب في التاريخ عن الحاكم الذي جمع بين القوة
+        والعدل والتواضع.
+      </div>
+      <div class="muted" style="margin-top:8px">
+        اقرأ النص، ثم أجب عن الأسئلة التالية التي تقيس مهارات: الفهم العميق، التحليل، الاستنتاج، والنقد.
+      </div>
+    </div>
+  </section>
+
+  <!-- منطقة الأسئلة -->
+  <section class="panel locked" id="examArea">
+    <div class="panelBody">
+      <div id="questions"></div>
+
+      <div class="actions">
+        <button class="btn btnPrimary" id="submitBtn">تسليم الاختبار</button>
+        <button class="btn btnGhost"   id="resetBtn" type="button">إعادة المحاولة</button>
+        <button class="btn btnGhost"   id="sendBtn" type="button" onclick="sendScore()" disabled>
+          إرسال النتيجة للمعلم
+        </button>
+      </div>
+
+      <div class="result" id="resultBox"></div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  /* --------- جلب اسم الطالب والفصل من المنصة / الرابط --------- */
+  (function loadStudentInfo(){
+    let name = "";
+    let cls  = "";
+
+    try {
+      const saved = JSON.parse(localStorage.getItem("studentData") || "null");
+      if (saved) {
+        name = saved.name || "";
+        cls  = saved.classroom || "";
+      }
+    } catch(e){}
+
+    if (!name) { name = localStorage.getItem("studentName") || ""; }
+    if (!cls)  { cls  = localStorage.getItem("studentClass") || ""; }
+
+    const params = new URLSearchParams(location.search);
+    const nameFromUrl = params.get("name");
+    const clsFromUrl  = params.get("cls");
+    if (nameFromUrl) name = nameFromUrl;
+    if (clsFromUrl)  cls  = clsFromUrl;
+
+    const nameEl  = document.getElementById("studentName");
+    const classEl = document.getElementById("studentClass");
+    if (nameEl)  nameEl.textContent  = name || "—";
+    if (classEl) classEl.textContent = cls  || "—";
+  })();
+
+  // أسئلة محاكي نافس – قصة عمر ورسول كسرى
+  const EXAM = [
+    {
+      id:1,
+      skill:"فكرة رئيسة",
+      q:"ما الفكرة الرئيسة للنص السابق؟",
+      choices:[
+        "وصف قصر كسرى وحراسه.",
+        "بيان أثر عدل عمر وتواضعه في إعجاب رسول كسرى.",
+        "سرد قصة بناء المسجد النبوي.",
+        "الحديث عن قوة جيوش المسلمين فقط."
+      ],
+      ans:1
+    },
+    {
+      id:2,
+      skill:"استنتاج",
+      q:"لماذا تعجّب رسول كسرى عندما وصل إلى المدينة؟",
+      choices:[
+        "لأن المدينة كانت خالية من الناس.",
+        "لأنه لم يجد قصرًا لعمر ولا حرسًا يحيط به.",
+        "لأنه لم يجد المسجد.",
+        "لأنه وجد عمر في قصر أكبر من قصر كسرى."
+      ],
+      ans:1
+    },
+    {
+      id:3,
+      skill:"تحليل موقف",
+      q:"ما الذي يوضّحه سؤال الرسول: «أين قصر أمير المؤمنين؟»",
+      choices:[
+        "أنه يعرف مسبقًا مكان القصر.",
+        "أنه يتوقع أن يكون لعمر قصر عظيم مثل الملوك.",
+        "أنه لا يحب القصور.",
+        "أنه لا يثق بأهل المدينة."
+      ],
+      ans:1
+    },
+    {
+      id:4,
+      skill:"تفسير عبارة",
+      q:"ما المقصود بقول الرسول في نفسه: «حكمتَ فعدلتَ فأمنتَ فنمت»؟",
+      choices:[
+        "أن عمر يحب النوم كثيرًا.",
+        "أن الأمن يتحقق بالقوة فقط.",
+        "أن عدل عمر سببٌ في شعوره بالأمن والاطمئنان فنام بلا خوف.",
+        "أن النوم أهم من الحكم."
+      ],
+      ans:2
+    },
+    {
+      id:5,
+      skill:"سبب ونتيجة",
+      q:"أي مما يلي يُعَد نتيجة مباشرة لعدل عمر وتواضعه؟",
+      choices:[
+        "ابتعاد الناس عنه.",
+        "خوف الناس منه.",
+        "محبة الناس له ودعاؤهم له، وأمنه بينهم بلا حراسة.",
+        "زيادة عدد القصور في المدينة."
+      ],
+      ans:2
+    },
+    {
+      id:6,
+      skill:"اختيار أفضل عنوان",
+      q:"أي عنوان هو الأنسب للنص؟",
+      choices:[
+        "الملك الذي خاف من شعبه.",
+        "قصر كسرى العالي.",
+        "العدل الذي صنع الأمن.",
+        "حكاية حارس نائم."
+      ],
+      ans:2
+    },
+    {
+      id:7,
+      skill:"استنتاج",
+      q:"من خلال النص، ما الذي يمكن أن نستنتجه عن نظرة الإسلام للحاكم؟",
+      choices:[
+        "أن يكون غنيًّا فقط.",
+        "أن يهتم بالمظاهر قبل كل شيء.",
+        "أن يجمع بين القوة والعدل والتواضع.",
+        "أن يبتعد عن الناس دائمًا."
+      ],
+      ans:2
+    },
+    {
+      id:8,
+      skill:"مفردات في السياق",
+      q:"المقصود بقول الكاتب: «قلق يحيط بالملك خوفًا على نفسه وملكه» هو:",
+      choices:[
+        "الملك يعيش في راحة تامة بلا خوف.",
+        "الملك خائف على حياته وعرشه رغم كثرة الحرس.",
+        "الملك لا يهتم بالأمن.",
+        "الملك ينام في الطرقات."
+      ],
+      ans:1
+    },
+    {
+      id:9,
+      skill:"نقد وتقييم",
+      q:"أي العبارات الآتية تُعَد حكمًا ناقدًا صحيحًا بناءً على النص؟",
+      choices:[
+        "الحرس الكثيف دائمًا دليل على العدل.",
+        "المظاهر الفاخرة هي أساس قوة الحاكم.",
+        "الحاكم العادل لا يحتاج إلى كثرة الحرس لأن قلوب الناس تحرسه.",
+        "العدل لا علاقة له بأمن المجتمع."
+      ],
+      ans:2
+    },
+    {
+      id:10,
+      skill:"ربط معلومات",
+      q:"ذكر الكاتب مقارنة بين عمر وكسرى ليبيّن أن:",
+      choices:[
+        "كسرى أقوى من عمر.",
+        "الحراس أهم من العدل.",
+        "العدل والتواضع سبب احترام الناس للحاكم، لا القصور والأسوار.",
+        "القصور تحمي الحاكم من المسؤولية."
+      ],
+      ans:2
+    },
+    {
+      id:11,
+      skill:"استنتاج غير مباشر",
+      q:"ما الذي يمكن أن نستنتجه عن مشاعر رسول كسرى بعد رؤية عمر نائمًا تحت الشجرة؟",
+      choices:[
+        "شعر بالاحتقار لعمر.",
+        "شعر بالخوف من المدينة.",
+        "امتلأ إعجابًا واحترامًا لعدله وتواضعه.",
+        "قرر ألا يخبر كسرى بما رأى."
+      ],
+      ans:2
+    },
+    {
+      id:12,
+      skill:"فكرة جزئية",
+      q:"ما الفكرة الرئيسة للفقرة التي تصف عودة الرسول إلى كسرى؟",
+      choices:[
+        "سفره الطويل فقط.",
+        "نقله سر قوة المسلمين المرتبطة بالإيمان والعدل.",
+        "ضياع الرسالة في الطريق.",
+        "إقامته في المدينة فترة طويلة."
+      ],
+      ans:1
+    },
+    {
+      id:13,
+      skill:"مقارنة",
+      q:"ما الفرق الرئيس بين حياة عمر وكسرى كما ورد في النص؟",
+      choices:[
+        "عمر يعيش بلا مسؤولية، وكسرى يتحمل مسؤولية كبيرة.",
+        "عمر في قصر، وكسرى في خيمة.",
+        "عمر يعيش ببساطة وعدل بين الناس، وكسرى يعيش خلف الأسوار والحراس.",
+        "كلاهما يعيشان في القصور نفسها."
+      ],
+      ans:2
+    },
+    {
+      id:14,
+      skill:"تفسير عبارة",
+      q:"المقصود بقول الكاتب: «القوة الحقيقية ليست في الكرسي، بل في مخافة الله والرحمة بالناس» هو أن:",
+      choices:[
+        "المناصب لا قيمة لها.",
+        "الخوف من الله والعدل أهم من المنصب وحده.",
+        "لا حاجة للحاكم في المجتمع.",
+        "الرحمة تضعف الحاكم دائمًا."
+      ],
+      ans:1
+    },
+    {
+      id:15,
+      skill:"تطبيق",
+      q:"لو أراد طالب أن يطبّق ما استفاده من النص في حياته، فأي تصرّف يكون أنسب؟",
+      choices:[
+        "يتكبّر على زملائه إذا صار مسؤولًا عن مجموعة.",
+        "يُحاول أن يكون عادلًا ومتواضعًا عندما يُكلَّف بمهمة أو قيادة.",
+        "يهتمّ بالمظاهر قبل الأخلاق.",
+        "يرفض تحمّل أي مسؤولية."
+      ],
+      ans:1
+    }
+  ];
+
+  const examArea    = document.getElementById("examArea");
+  const questionsEl = document.getElementById("questions");
+  const timerEl     = document.getElementById("timer");
+  const answeredEl  = document.getElementById("answered");
+  const barEl       = document.getElementById("bar");
+  const resultBox   = document.getElementById("resultBox");
+  const startBtn    = document.getElementById("startBtn");
+  const submitBtn   = document.getElementById("submitBtn");
+  const resetBtn    = document.getElementById("resetBtn");
+  const sendBtn     = document.getElementById("sendBtn");
+
+  const DURATION_SEC = 18 * 60; // 18 دقيقة
+  let remaining = DURATION_SEC;
+  let timerId   = null;
+  let started   = false;
+  let submitted = false;
+  let lastScore = null; // النسبة من 100
+
+  function fmt(sec){
+    const m = String(Math.floor(sec/60)).padStart(2,"0");
+    const s = String(sec%60).padStart(2,"0");
+    return m + ":" + s;
+  }
+
+  function buildExam(){
+    questionsEl.innerHTML = EXAM.map(item=>{
+      const opts = item.choices.map((c,idx)=>`
+        <label class="opt">
+          <input type="radio" name="q${item.id}" value="${idx}">
+          <span>${c}</span>
+        </label>
+      `).join("");
+      return `
+        <div class="card q" data-id="${item.id}" data-ans="${item.ans}">
+          <div class="qTitle">
+            <strong>س${item.id}: ${item.q}</strong>
+            <span class="muted">المهارة: ${item.skill}</span>
+          </div>
+          <div class="opts">${opts}</div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function updateProgress(){
+    const total    = EXAM.length;
+    const answered = document.querySelectorAll('input[type="radio"]:checked').length;
+    answeredEl.textContent = "✅ مجاب: " + answered + " / " + total;
+    const pct = Math.round((answered / total) * 100);
+    barEl.style.width = pct + "%";
+  }
+
+  function start(){
+    if (started) return;
+    started = true;
+    examArea.classList.remove("locked");
+    buildExam();
+    updateProgress();
+    timerEl.textContent = "⏱️ الوقت: " + fmt(remaining);
+
+    timerId = setInterval(()=>{
+      remaining--;
+      if (remaining < 0) remaining = 0;
+      timerEl.textContent = "⏱️ الوقت: " + fmt(remaining);
+      if (remaining <= 0){
+        clearInterval(timerId);
+        submit(true);
+      }
+    },1000);
+  }
+
+  function submit(auto=false){
+    if (submitted) return;
+    submitted = true;
+    if (timerId) clearInterval(timerId);
+
+    const qs    = Array.from(document.querySelectorAll(".q[data-id]"));
+    let score   = 0;
+    const total = qs.length;
+
+    qs.forEach(q=>{
+      const id     = q.dataset.id;
+      const ans    = q.dataset.ans;
+      const chosen = (document.querySelector('input[name="q'+id+'"]:checked') || {}).value;
+      if (String(chosen) === String(ans)){
+        score++;
+      } else {
+        q.style.outline = "3px solid rgba(220,38,38,.35)";
+      }
+    });
+
+    const percent = Math.round((score / total) * 100);
+    lastScore = percent;
+
+    const level =
+      percent >= 90 ? "ممتاز" :
+      percent >= 75 ? "جيد جدًا" :
+      percent >= 60 ? "جيد"      : "يحتاج دعم";
+
+    resultBox.style.display = "block";
+    resultBox.classList.toggle("danger", percent < 60);
+    resultBox.textContent =
+      (auto ? "⏰ انتهى الوقت تلقائيًا. " : "✅ تم تسليم الاختبار. ") +
+      "النتيجة: " + score + " من " + total + " (" + percent + "٪) — المستوى: " + level;
+
+    // قفل الخيارات بعد التصحيح
+    document.querySelectorAll('input[type="radio"]').forEach(i=>i.disabled = true);
+    submitBtn.disabled = true;
+
+    if (sendBtn && sendBtn.dataset.sent !== "true") {
+      sendBtn.disabled = false;
+    }
+
+    window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
+  }
+
+  function reset(){
+    if (timerId) clearInterval(timerId);
+    remaining = DURATION_SEC;
+    started   = false;
+    submitted = false;
+    lastScore = null;
+
+    examArea.classList.add("locked");
+    questionsEl.innerHTML = "";
+    resultBox.style.display = "none";
+    barEl.style.width = "0%";
+    answeredEl.textContent = "✅ مجاب: 0 / " + EXAM.length;
+    timerEl.textContent = "⏱️ الوقت: " + fmt(remaining);
+
+    if (sendBtn) {
+      sendBtn.disabled = true;
+      sendBtn.dataset.sent = "false";
+      sendBtn.textContent = "إرسال النتيجة للمعلم";
+    }
+
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  startBtn.addEventListener("click", start);
+
+  examArea.addEventListener("change", e=>{
+    if (e.target && e.target.matches('input[type="radio"]')){
+      const qCard = e.target.closest(".q");
+      if (!qCard) return;
+      qCard.querySelectorAll(".opt").forEach(opt=>opt.classList.remove("selected"));
+      e.target.closest(".opt").classList.add("selected");
+      updateProgress();
+    }
+  });
+
+  submitBtn.addEventListener("click", ()=>submit(false));
+  resetBtn.addEventListener("click", reset);
+
+  // إعداد أولي للوقت
+  timerEl.textContent = "⏱️ الوقت: " + fmt(remaining);
+
+  /* ---------- ربط Google Sheets عبر Apps Script ---------- */
+
+  const WEB_APP_URL =
+    "https://script.google.com/macros/s/AKfycbyHVg4Ozz5mD24xw6M7BKh_lTMObtfstWSFIfn8vRLZDQRn2pLp64zKhqRNjsG3OEth/exec";
+
+  const examNumber = 11; // رقم هذا الاختبار في الجدول
+
+  function sendScore() {
+    if (lastScore === null) {
+      alert("رجاءً سلّم الاختبار أولًا ليتم حساب الدرجة، ثم أرسل النتيجة.");
+      return;
+    }
+
+    const nameEl  = document.getElementById("studentName");
+    const classEl = document.getElementById("studentClass");
+    let name = nameEl  ? nameEl.textContent.trim()  : "";
+    let cls  = classEl ? classEl.textContent.trim() : "";
+
+    if (!name || name === "—" || !cls || cls === "—") {
+      alert("⚠️ يرجى العودة للمنصة أولًا وتعبئة اسم الطالب والفصل ثم دخول الاختبار من المنصة.");
+      return;
+    }
+
+    if (!sendBtn) return;
+
+    if (sendBtn.dataset.sent === "true") {
+      alert("✅ تم إرسال النتيجة مسبقًا، ولا حاجة للإرسال مرة أخرى.");
+      return;
+    }
+
+    sendBtn.disabled = true;
+    sendBtn.textContent = "جاري إرسال النتيجة...";
+
+    const formData = new FormData();
+    formData.append("name", name);
+    formData.append("classroom", cls);
+    formData.append("exam", String(examNumber));
+    formData.append("score", String(lastScore));
+
+    fetch(WEB_APP_URL, {
+      method: "POST",
+      body: formData,
+      mode: "no-cors"
+    }).catch(() => {
+      alert("❌ حدث خطأ أثناء إرسال النتيجة، حاول مرة أخرى.");
+      sendBtn.textContent = "إرسال النتيجة للمعلم";
+      sendBtn.disabled = false;
+      return;
+    });
+
+    setTimeout(() => {
+      alert("✅ تم تسجيل نتيجة الاختبار في جدول المتابعة.");
+      sendBtn.textContent = "تم إرسال النتيجة ✅";
+      sendBtn.dataset.sent = "true";
+      sendBtn.disabled = true;
+    }, 500);
+  }
+</script>
+
+</body>
+</html>
